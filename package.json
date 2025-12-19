@@ -1,0 +1,42 @@
+{
+  "name": "modern-airplane-game",
+  "version": "1.0.0",
+  "description": "Modern airplane shooting game with ES6 modules and comprehensive testing",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:python": "python -m http.server 8000",
+    "start:cors": "node server.js",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage --runInBand"
+  },
+  "keywords": ["game", "javascript", "canvas", "airplane", "shooting"],
+  "author": "Game Developer",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "fast-check": "^3.15.0",
+    "@babel/core": "^7.23.0",
+    "@babel/preset-env": "^7.23.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "transform": {
+      "^.+\\.js$": "babel-jest"
+    },
+    "moduleFileExtensions": ["js"],
+    "testMatch": [
+      "**/tests/**/*.test.js",
+      "**/src/**/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/main.js",
+      "!src/**/*.test.js"
+    ],
+    "setupFilesAfterEnv": ["<rootDir>/tests/setup.js"]
+  }
+}
